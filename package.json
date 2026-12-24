@@ -1,0 +1,14 @@
+{
+  "name": "rymdfard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python -m http.server 5173 --bind 127.0.0.1",
+    "build": "python build.py",
+    "test": "node tests/game.test.mjs",
+    "test:browser": "node tests/round.cjs && node tests/browser.cjs && node tests/language.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.62.1"
+  }
+}
