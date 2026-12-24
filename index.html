@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#050A14">
+  <title>Rymdfärd · Välj språk / Choose language</title>
+  <link rel="icon" href="assets/rocket.svg">
+  <link rel="preload" href="assets/VT323.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2h8v2h4v4h2v8h-2v4h-4v2H8v-2H4v-4H2V8h2V4h4zM2 12h20M11 2L8 9v6l3 7m2 0 3-7V9l-3-7"/></g></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 4h20v3H2zM2 11h20v3H2zM2 18h20v3H2z"/></symbol>
+    <symbol id="gear" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M9 1h6v3h3V3h2v2h1v3h-2v2h4v5h-3v2h1v3h-3v1h-2v-2h-1v4H9v-4H7v2H4v-2H3v-3h2v-1H1V9h3V7H3V5h2V3h3v2h1zM9 8v1H8v6h1v1h6v-1h1V9h-1V8z"/></symbol>
+    <symbol id="shirt" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 3h5v2h4V3h5v2h2v2h2v6h-5v8H6v-8H1V7h2V5h2zm1 2v2H5v2H3v2h3V9h2v10h8V9h2v2h3V9h-2V7h-1V5h-2v2H8V5z"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M1 4h9v1h4V4h9v16h-9v1h-4v-1H1zm2 2v12h6v1h2V7H9V6zm18 0h-6v1h-2v12h2v-1h6z"/></symbol>
+    <symbol id="forever" viewBox="0 0 24 24"><path d="M4 6h5v2h2v2h2V8h2V6h5v2h2v2h2v5h-2v2h-2v1h-5v-2h-2v-2h-2v2H9v2H4v-1H2v-2H0v-5h2V8h2zm1 3v1H3v4h2v1h3v-1h1v-1h1v-2H8V9zm14 0h-3v2h-2v2h1v1h1v1h3v-1h2v-4h-2z" fill-rule="evenodd"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6 2h2v3h8V2h2v3h4v17H2V5h4zm-2 8v10h16V10zm2 2h3v2H6zm5 0h3v2h-3zm5 0h2v2h-2zm-10 4h3v2H6zm5 0h3v2h-3z"/></symbol>
+  </svg>
+  <div id="app" data-screen="welcome">
+    <div id="scene" aria-hidden="true">
+      <canvas id="stars"></canvas>
+      <canvas id="planet"></canvas>
+      <i class="meteor"></i><i class="meteor small"></i>
+      <canvas id="arc"></canvas>
+      <div id="site"><canvas id="surface"></canvas><i class="beacon"></i></div>
+      <div id="craft"><img src="assets/rocket.svg" alt=""><i class="flame"></i></div>
+      <div id="scale"></div>
+      <div id="passages"></div>
+    </div>
+    <header>
+      <button class="tool" aria-label="Meny" data-panel="navigation"><svg><use href="#menu"/></svg></button>
+      <div class="tools">
+        <button id="language" class="tool" data-panel="language" aria-label="Språk"><svg aria-hidden="true"><use href="#globe"/></svg><span>SV</span></button>
+        <button class="tool" aria-label="Inställningar" data-panel="settings"><svg><use href="#gear"/></svg></button>
+        <button class="tool" aria-label="Hangar" data-panel="hangar"><svg><use href="#shirt"/></svg></button>
+      </div>
+    </header>
+    <main>
+      <section id="home" aria-label="Rymdfärd">
+        <div class="intro">
+          <h1 aria-label="Rymdfärd">RYMDFÄRD</h1>
+          <h2 id="welcomeTitle"><span lang="sv">Välj språk</span><i aria-hidden="true"></i><span lang="en">Choose language</span></h2>
+          <h2 id="modeTitle">Dagens uppskjutning</h2>
+          <p>Sju frågor. Ju ovanligare svar, desto högre når du.</p>
+        </div>
+        <div id="languageChoices" class="launch languages" role="group" aria-labelledby="welcomeTitle">
+          <button type="button" class="primary" lang="sv">
+            <svg aria-hidden="true" viewBox="0 0 32 20"><path fill="#1966AD" d="M0 0h32v20H0z"/><path fill="#FFD166" d="M10 0h4v8h18v4H14v8h-4v-8H0V8h10z"/></svg>
+            Svenska
+          </button>
+          <button type="button" class="primary" lang="en">
+            <svg aria-hidden="true" viewBox="0 0 32 20"><path fill="#25428B" d="M0 0h32v20H0z"/><path stroke="#E8F1FF" stroke-width="4" d="m0 0 32 20M0 20 32 0"/><path stroke="#E13954" stroke-width="1.5" d="m0 0 32 20M0 20 32 0"/><path stroke="#E8F1FF" stroke-width="7" d="M0 10h32M16 0v20"/><path stroke="#E13954" stroke-width="4" d="M0 10h32M16 0v20"/></svg>
+            English
+          </button>
+        </div>
+        <div class="launch" id="launchControls">
+          <button class="primary" id="start"><span>▲</span> <b>Starta uppskjutningen</b> <span>▲</span></button>
+          <nav aria-label="Genvägar">
+            <span class="number"><svg><use href="#calendar"/></svg><span id="flightNumber">Uppskjutning #161</span></span>
+            <button data-panel="rules"><svg><use href="#book"/></svg><span>Regler</span></button>
+            <button id="mode"><svg><use href="#forever"/></svg><span>Obegränsat</span></button>
+          </nav>
+          <p role="alert" id="loadError"></p>
+        </div>
+      </section>
+      <section id="flight" aria-label="Uppskjutning" hidden>
+        <div class="hud">
+          <div class="stats">
+            <span id="height">0 km</span>
+            <div id="progress" aria-hidden="true"></div>
+            <span id="score">0 p</span>
+          </div>
+          <div id="prompt">
+            <div class="question card">
+              <span id="counter"></span>
+              <h2 id="question" aria-live="polite"></h2>
+            </div>
+            <form id="form">
+              <div id="clock" role="timer"><span id="seconds"></span></div>
+              <input id="answer" type="text" aria-label="Ditt svar" placeholder="Skriv ditt svar…" spellcheck="false"
+                maxlength="256" autocapitalize="off" autocomplete="off" autocorrect="off" enterkeyhint="send" disabled>
+              <button id="send" disabled>Tänd</button>
+              <div class="track"><div id="timeLeft"></div></div>
+            </form>
+            <p id="feedback" aria-live="polite"></p>
+          </div>
+          <div id="outcome" class="card" hidden>
+            <div aria-live="polite">
+              <span id="recorded"></span>
+              <h2 id="level"></h2>
+              <p id="gain"></p>
+              <p id="fact"></p>
+            </div>
+            <button class="action" id="next">Stig</button>
+          </div>
+        </div>
+      </section>
+      <section id="log" aria-labelledby="logTitle" hidden>
+        <div class="log card">
+          <h2 id="logTitle">Flyglogg</h2>
+          <span id="logMode"></span>
+          <div class="totals">
+            <span id="logKm"></span><strong id="grade"></strong><span id="logPoints"></span>
+          </div>
+          <div id="grades" aria-hidden="true"></div>
+          <div id="chart" aria-label="Höjdvinst per fråga"></div>
+          <div class="log-label"><h3>Facit</h3><span id="hits"></span></div>
+          <div id="review"></div>
+          <div class="actions">
+            <button class="action" id="copy">Kopiera resultat</button>
+            <button class="action secondary" id="again">Spela igen</button>
+          </div>
+          <p id="copyFallback" hidden></p>
+          <button class="text-btn" id="back">Till startskärmen</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog id="panel" aria-labelledby="panelTitle">
+    <button id="close" class="tool" aria-label="Stäng" autofocus>×</button>
+    <h2 id="panelTitle"></h2>
+    <div id="panelBody"></div>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
