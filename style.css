@@ -524,6 +524,9 @@ dialog::backdrop { background: #050a14cf }
 @media (min-width: 761px) and (max-width: 1040px) {
   #planet { right: 4% }
 }
+@media (min-width: 931px) and (max-width: 1170px) {
+  #log { top: 84px; height: calc(100% - 84px); padding-top: 12px }
+}
 @keyframes compact-passage {
   0% { opacity: 0; transform: translate(-50%,-20%) }
   12%,90% { opacity: 1; transform: translate(-50%,0) }

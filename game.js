@@ -20,11 +20,15 @@ export function grade(total, lang = 'sv') {
   return level(100, lang);
 }
 
+export function gameName(lang) {
+  return lang === 'en' ? 'Spaceship' : 'Rymdfärd';
+}
+
 export function shareText(mode, pointsArray, lang = 'sv') {
   const score = pointsArray.reduce((sum, points) => sum + points, 0);
   const row = pointsArray.map(points => levels[points].symbol).join('');
   const unit = lang === 'en' ? 'points' : 'poäng';
-  return `Rymdfärd · ${mode}\n${score}/700 ${unit}\n${row}`;
+  return `${gameName(lang)} · ${mode}\n${score}/700 ${unit}\n${row}`;
 }
 
 function clean(text) {

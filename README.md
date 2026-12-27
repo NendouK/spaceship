@@ -1,12 +1,14 @@
 # Rymdfärd
 
-Öppna **[dist/Rymdfärd.html](dist/Rymdfärd.html)** i en webbläsare för att spela direkt. All grafik, VT323 och frågorna ingår i filen.
+Öppna **[dist/Rymdfärd.html](dist/Rymdfärd.html)** i en webbläsare för att spela direkt. Grafik, ljudeffekter, VT323 och frågorna ingår i filen.
 
 ## Spela
 
 Välj **Svenska** eller **English** vid första besöket. Webbläsaren kommer ihåg ditt val om den tillåter lokal lagring. Du kan byta språk med jordgloben eller via inställningarna under en omgång. Poäng och inmatad text finns kvar och klockan fortsätter gå.
 
 Startskärmen visar Dagens uppskjutning #161. Välj **Obegränsat** under startknappen för Uppskjutning 1. Båda använder samma sju testfrågor och kan spelas om.
+
+Högtalaren uppe till höger slår av och på ljudeffekterna. Ljudet är på från början och webbläsaren sparar ditt val. Du hör en kort signal när 6 respektive 3 sekunder återstår. En stigning, en miss och en Supernova har olika ljud.
 
 Läs frågan i tre sekunder och skriv ett svar inom 25 sekunder. Tryck Enter eller **Tänd** för att svara. Bekräfta ett rättningsförslag med ett tryck till. Klockan fortsätter i menyn. Efter ett svar väntar spelet tills du trycker på **Stig** eller Enter.
 

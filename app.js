@@ -1,6 +1,7 @@
 import { drawScene } from './scenery.js';
-import { matchAnswer, markers, markerText, level, grade, shareText } from './game.js';
+import { matchAnswer, markers, markerText, level, grade, gameName, shareText } from './game.js';
 import { languages, prepareQuestions } from './language.js';
+import { createEffects } from './sound.js';
 
 const $ = selector => document.querySelector(selector);
 const make = (tag, text, cls) => {
@@ -9,12 +10,16 @@ const make = (tag, text, cls) => {
   if (cls) el.className = cls;
   return el;
 };
-const logo = $('h1');
-logo.replaceChildren(...[...logo.textContent].map((letter, i) => {
-  const span = make('span', letter);
-  span.style.setProperty('--i', i);
-  return span;
-}));
+function renderLogo(name) {
+  const logo = $('h1');
+  if (logo.childElementCount && logo.getAttribute('aria-label') === name) return;
+  logo.setAttribute('aria-label', name);
+  logo.replaceChildren(...[...name.toUpperCase()].map((letter, i) => {
+    const span = make('span', letter);
+    span.style.setProperty('--i', i);
+    return span;
+  }));
+}
 drawScene();
 
 const app = $('#app');
@@ -22,7 +27,9 @@ const panel = $('#panel');
 const field = $('#answer');
 const send = $('#send');
 const next = $('#next');
-const prefs = { accessible: false, suggestions: true, clear: false, saver: false, skin: 0 };
+const prefs = { accessible: false, suggestions: true, clear: false, saver: false, skin: 0, sound: true };
+const effects = createEffects('./assets/arcade.wav');
+const soundButton = $('#sound');
 let lang, ui, numbers;
 let mode = 0;
 let questions;
@@ -31,6 +38,30 @@ let results = [];
 let total = 0;
 let pending = null;
 let deadline, timer, checkTimer, flightFrame, shownHeight;
+
+function cue(name) {
+  if (prefs.sound) effects.play(name);
+}
+
+function renderSound() {
+  const label = prefs.sound ? ui.mute : ui.unmute;
+  soundButton.setAttribute('aria-label', label);
+  soundButton.setAttribute('aria-pressed', prefs.sound);
+  soundButton.title = label;
+  $('#sound use').setAttribute('href', prefs.sound ? '#speaker' : '#muted');
+}
+
+soundButton.addEventListener('click', () => {
+  prefs.sound = !prefs.sound;
+  applyPrefs();
+  renderSound();
+  if (prefs.sound) cue('tap');
+  else effects.stop();
+  focusGame();
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) effects.stop();
+});
 
 async function loadJSON(path) {
   const response = await fetch(path);
@@ -53,8 +84,10 @@ const answerFact = (question, answer) => {
 };
 
 function renderLabels() {
+  renderSound();
   document.documentElement.lang = lang;
-  document.title = 'Rymdfärd · ' + ui.modes[mode];
+  renderLogo(gameName(lang));
+  document.title = gameName(lang) + ' · ' + ui.modes[mode];
   for (const button of document.querySelectorAll('header [data-panel]')) {
     button.setAttribute('aria-label', ui.panels[button.dataset.panel]);
   }
@@ -130,6 +163,7 @@ function home(selected = mode) {
 
 async function start() {
   if (!lang || $('#start').disabled) return;
+  cue('launch');
   $('#start').disabled = true;
   $('#loadError').textContent = '';
   try {
@@ -196,7 +230,11 @@ function tick() {
   const preview = phase === 'preview';
   const remaining = preview ? left - 25000 : left;
   $('#seconds').textContent = Math.ceil(remaining / 1000);
-  $('#form').dataset.state = preview ? 'preview' : left <= 3000 ? 'urgent' : left <= 6000 ? 'warning' : 'active';
+  const state = preview ? 'preview' : left <= 3000 ? 'urgent' : left <= 6000 ? 'warning' : 'active';
+  if (state !== $('#form').dataset.state && phase === 'answer' && left > 0) {
+    if (state === 'urgent' || state === 'warning') cue(state);
+  }
+  $('#form').dataset.state = state;
   $('#timeLeft').style.transform = 'scaleX(' + remaining / (preview ? 3000 : 25000) + ')';
   if (left === 0 && phase === 'answer') submit(true);
 }
@@ -225,8 +263,10 @@ function submit(expired) {
     field.readOnly = false;
     pending = match.answer;
     if (pending) {
+      cue('tap');
       $('#feedback').textContent = ui.suggestion(answerName(pending));
     } else {
+      cue('reject');
       $('#feedback').textContent = ui.wrong;
       if (prefs.clear) field.value = '';
     }
@@ -262,6 +302,7 @@ function finish(answer) {
   clearInterval(timer);
   const from = total;
   const points = answer?.points ?? 0;
+  cue(points === 100 ? 'supernova' : points ? 'correct' : 'miss');
   results.push(answer);
   total += points;
   phase = 'climbing';
@@ -287,6 +328,7 @@ function ready() {
 
 function advance() {
   if (phase !== 'result') return;
+  cue(results.length === questions.length ? 'orbit' : 'tap');
   if (results.length === questions.length) return showLog();
   ask();
 }
@@ -605,4 +647,7 @@ for (const button of document.querySelectorAll('#languageChoices button')) {
   });
 }
 if (prefs.language === 'sv' || prefs.language === 'en') chooseLanguage(prefs.language);
-else applyPrefs();
+else {
+  renderLogo(gameName('sv'));
+  applyPrefs();
+}

@@ -16,8 +16,9 @@ def inline(name, mime):
 
 html = read("index.html")
 app = read("app.js")
-for module in ("game.js", "scenery.js", "language.js"):
+for module in ("game.js", "scenery.js", "language.js", "sound.js"):
     app = app.replace(f"./{module}", inline(module, "text/javascript"))
+app = app.replace("./assets/arcade.wav", inline("assets/arcade.wav", "audio/wav"))
 for data in ("data/questions.json", "data/en-answers.json"):
     app = app.replace(f"./{data}", inline(data, "application/json"))
 html = html.replace('<script type="module" src="app.js"></script>',
